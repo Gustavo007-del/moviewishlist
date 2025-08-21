@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Wishlist</title>
+</head>
+<body>
+    <h1>All Movies</h1>
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search movies..." value="{{ request.GET.q }}">
+        <button type="submit">Search</button>
+    </form>
+    <ul>
+        {% for movie in movies %}
+            <li><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></li>
+        {% empty %}
+            <li>No movies found.</li>
+        {% endfor %}
+    </ul>
+    <nav>
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+        <a href="{% url 'my_profile' %}">My Profile</a>
+        <a href="{% url 'fav_movies' %}">Favorites</a>
+    </nav>
+</body>
+</html>
